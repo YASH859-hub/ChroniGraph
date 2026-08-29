@@ -50,6 +50,15 @@
     --border-ui: rgba(255, 255, 255, 0.08);
   }
 
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    min-height: 100%;
+    margin: 0;
+  }
+
   body {
     background-color: var(--bg-main);
     color: var(--text-primary);
@@ -58,6 +67,7 @@
       radial-gradient(circle at 50% 0%, rgba(61, 139, 122, 0.04) 0%, transparent 60%),
       radial-gradient(circle at 10% 80%, rgba(108, 99, 217, 0.02) 0%, transparent 40%);
     background-attachment: fixed;
+    overflow-x: hidden;
   }
   
   .dark body {
@@ -69,6 +79,21 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-brand);
     letter-spacing: -0.03em;
+  }
+
+  a, button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 
