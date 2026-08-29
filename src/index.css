@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Geist:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg-main: var(--bg-main);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-soft: var(--bg-soft);
+  
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  
+  --color-border-ui: var(--border-ui);
+
+  --color-brand-teal: #3D8B7A;
+  --color-brand-mint: #A8E6CF;
+  --color-brand-violet: #6C63D9;
+  --color-brand-lavender: #E9E7FF;
+  --color-brand-amber: #D9A441;
+  --color-brand-rose: #C96778;
+
+  --color-ink: #14201C;
+  --color-deep-surface: #0D1714;
+  --color-paper: #F6F7F3;
+
+  --font-brand: "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", monospace;
+}
+
+@layer base {
+  :root {
+    --bg-main: #F6F7F3;
+    --bg-surface: #FFFFFF;
+    --bg-soft: #EEF1EC;
+    
+    --text-primary: #1C2925;
+    --text-muted: #71807A;
+    
+    --border-ui: rgba(20, 32, 28, 0.09);
+  }
+  
+  .dark {
+    --bg-main: #0D1714;
+    --bg-surface: #14201C;
+    --bg-soft: #1C2925;
+    
+    --text-primary: #F4F7F4;
+    --text-muted: #9AA8A1;
+    
+    --border-ui: rgba(255, 255, 255, 0.08);
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(61, 139, 122, 0.04) 0%, transparent 60%),
+      radial-gradient(circle at 10% 80%, rgba(108, 99, 217, 0.02) 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+  
+  .dark body {
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(61, 139, 122, 0.08) 0%, transparent 60%),
+      radial-gradient(circle at 80% 100%, rgba(108, 99, 217, 0.05) 0%, transparent 50%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-brand);
+    letter-spacing: -0.03em;
+  }
+}
+
+.living-context-graph {
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(61, 139, 122, 0.06) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='1' fill='rgba(61, 139, 122, 0.15)'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 40px 40px;
+}
+
+.dark .living-context-graph {
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(61, 139, 122, 0.1) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='1' fill='rgba(255, 255, 255, 0.05)'/%3E%3C/svg%3E");
+}
+
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
