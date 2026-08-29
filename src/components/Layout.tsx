@@ -1,6 +1,5 @@
 import { Layers, Activity, BookOpen, Info, Search, Bell, User, Infinity, ArrowLeft } from "lucide-react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { ChatBot } from "./ChatBot";
 
 export function Layout() {
   const location = useLocation();
@@ -64,9 +63,6 @@ export function Layout() {
       <main className="flex-1 flex flex-col relative w-full overflow-hidden">
         <Outlet />
       </main>
-
-      {/* Global ChatBot */}
-      <ChatBot />
     </div>
   );
 }

@@ -14,6 +14,10 @@ The system features:
 
 As the rule-base grows, the reasoning pipeline can be migrated to a high-performance C++20 engine. The system is architected to allow swapping the core logic behind the API layer without front-end refactoring.
 
+The project now includes a compatibility adapter at [server/engine/EngineAdapter.ts](./server/engine/EngineAdapter.ts) so the runtime can move between the current TypeScript engine and a future Wasm/C++ engine without changing the HTTP contract.
+
+A scaffold for the Wasm migration sits in [server/engine/wasm](./server/engine/wasm), including the Embind source and setup notes. This is the migration path described in [MIGRATION.md](./MIGRATION.md).
+
 If you are ready to migrate the engine to C++, you can use the prompt provided below.
 
 ### LLM Prompt for C++ Migration
