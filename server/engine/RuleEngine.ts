@@ -1,4 +1,4 @@
-import { Fact, Rule, RuleMatch, Inference } from "../../shared/types";
+import { Fact, FactType, Rule, RuleMatch, Inference } from "../../shared/types";
 import { BaseFact } from "./FactGenerator";
 
 export class RuleEngine {

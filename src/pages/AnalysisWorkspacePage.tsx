@@ -274,8 +274,8 @@ function ContextSection({ title, children, defaultOpen = false }: { title: strin
   );
 }
 
-function StatusBadge({ status }: { status: FindingStatus }) {
-  const map: Record<FindingStatus, { label: string, classes: string, icon: any }> = {
+function StatusBadge({ status }: { status: FindingStatus | string }) {
+  const map: Record<string, { label: string, classes: string, icon: any }> = {
     'CONTEXT_IDENTIFIED': { label: 'Context Identified', classes: 'bg-[#3D8B7A]/10 text-[#3D8B7A] border-[#3D8B7A]/30', icon: CheckCircle2 },
     'MULTIPLE_INTERACTION_PATHS': { label: 'Multiple Contexts', classes: 'bg-[#D9A441]/10 text-[#D9A441] border-[#D9A441]/30', icon: Activity },
     'TREND_REQUIRES_CONTEXT': { label: 'Context Required', classes: 'bg-[#D9A441]/10 text-[#D9A441] border-[#D9A441]/30', icon: Activity },
@@ -284,9 +284,15 @@ function StatusBadge({ status }: { status: FindingStatus }) {
     'CONFLICTING_MODEL_PATHS': { label: 'Conflicting Paths', classes: 'bg-[#C96778]/10 text-[#C96778] border-[#C96778]/30', icon: AlertTriangle },
     'REQUIRES_HUMAN_REVIEW': { label: 'Human Review', classes: 'bg-[var(--bg-main)] text-[var(--text-primary)] border-[var(--border-ui)]', icon: MoreHorizontal },
     'UNRESOLVED': { label: 'Unresolved', classes: 'bg-[var(--bg-main)] text-[var(--text-muted)] border-[var(--border-ui)]', icon: Info },
+    'PARTIALLY_EXPLAINED': { label: 'Context Identified', classes: 'bg-[#3D8B7A]/10 text-[#3D8B7A] border-[#3D8B7A]/30', icon: CheckCircle2 },
+    'MULTI_FACTORIAL': { label: 'Multiple Contexts', classes: 'bg-[#D9A441]/10 text-[#D9A441] border-[#D9A441]/30', icon: Activity },
+    'INTERACTION_REQUIRES_REVIEW': { label: 'Human Review', classes: 'bg-[var(--bg-main)] text-[var(--text-primary)] border-[var(--border-ui)]', icon: MoreHorizontal },
+    'CONTEXT_DEPENDENT': { label: 'Context Identified', classes: 'bg-[#3D8B7A]/10 text-[#3D8B7A] border-[#3D8B7A]/30', icon: CheckCircle2 },
+    'POSSIBLE_TREATMENT_CONTEXT': { label: 'Medication Context', classes: 'bg-[#6C63D9]/10 text-[#6C63D9] border-[#6C63D9]/30', icon: CheckCircle2 },
+    'UNEXPLAINED': { label: 'Incomplete Info', classes: 'bg-[#C96778]/10 text-[#C96778] border-[#C96778]/30', icon: AlertTriangle },
   };
 
-  const config = map[status];
+  const config = map[status] ?? { label: 'Unresolved', classes: 'bg-[var(--bg-main)] text-[var(--text-muted)] border-[var(--border-ui)]', icon: Info };
   const Icon = config.icon;
 
   return (
